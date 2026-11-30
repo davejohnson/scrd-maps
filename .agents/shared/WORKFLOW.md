@@ -23,6 +23,21 @@ deployments, merges, infrastructure changes or the next task.
   handoff. Do not weaken tests or required CI to make a change pass. Report
   intentionally unrun checks and limits of mock/provider/browser evidence.
 
+## Stateful workflows
+
+- When a workflow can be retried, cancelled, timed out or updated by several
+  actors, name its states, allowed transitions and what must stay true. Use an
+  explicit state machine when event order changes which action is valid.
+- Reuse the project's queue or workflow machinery. Check what happens when a
+  worker loses its claim. A worker may renew a claim or publish a result only
+  while it owns that attempt. Check ownership in the same write and make repeated
+  delivery safe for stored data and external effects.
+- Exercise late and duplicate events in both meaningful orders. For example,
+  deliver a stale result before and after the replacement finishes, or deliver
+  the same completion through a poll and a live stream. Check the persisted result
+  or user-visible effect. For complex orderings, use a small model to find cases
+  and replay them through the application.
+
 ## Product work
 
 For new or materially changed human-facing flows, screens, navigation, forms,
